@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="일반대학교 205개 캠퍼스의 2025~2026년 등록금을 설립 구분과 지역별로 비교합니다.">
+<title>대학 등록금 대시보드</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap mast-inner">
+    <a class="brand" href="#top">대학 등록금 대시보드</a>
+    <nav aria-label="주 메뉴"><a href="#analysis">데이터 탐색</a><a href="#media">보고서·영상</a></nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap hero-area">
+      <div class="intro">
+        <p class="period">2025–2026년 일반대학교</p>
+        <h1 id="title">대학 등록금,<br>얼마나 달라졌나</h1>
+        <p>두 해에 공통으로 확인된 205개 캠퍼스의 등록금을 설립 구분과 지역별로 비교할 수 있습니다.</p>
+        <a class="button primary" href="#analysis">데이터 탐색</a>
+      </div>
+      <div class="stacks" aria-hidden="true">
+        <div class="paper back-top"><b>AGENDA</b><div></div><span>01 평균 등록금</span><span>02 인상 순위</span><span>03 캠퍼스 비교</span></div>
+        <div class="paper back-bottom"><b>2025–2026 등록금 비교</b><div></div><i></i><i></i><i></i></div>
+        <div class="paper cover"><small>일반대학교 등록금 분석</small><div class="paper-rule"></div><strong>2025–2026년<br>대학 등록금 변화</strong><div class="cover-rule"></div><span>205개 캠퍼스 비교</span></div>
+      </div>
+    </div>
+  </section>
+  <section id="analysis" class="wrap analysis" aria-labelledby="analysis-title">
+    <div class="section-heading"><h2 id="analysis-title">데이터 탐색</h2><p id="selection" role="status"></p></div>
+    <div class="filter-panel">
+      <label>설립 구분<select id="type"><option value="">전체 설립 구분</option><option value="private">사립</option><option value="public">국공립</option><option value="other">기타 설립</option></select></label>
+      <label>지역<select id="region"><option value="">전국</option></select></label>
+      <button id="reset" class="button secondary" type="button">필터 초기화</button>
+    </div>
+    <div class="kpis" aria-label="선택한 캠퍼스의 핵심 수치">
+      <article><span>비교 캠퍼스</span><strong id="count">—</strong></article>
+      <article><span>2025년 평균 등록금</span><strong id="avg25">—</strong></article>
+      <article><span>2026년 평균 등록금</span><strong id="avg26">—</strong></article>
+      <article class="accent"><span>캠퍼스당 평균 증감액</span><strong id="difference">—</strong></article>
+    </div>
+    <div class="insights">
+      <article class="card trend"><h3>등록금 증감 분포</h3><p id="trend-head" class="chart-lead"></p><div id="distribution" class="distribution"></div><div id="dist-labels" class="dist-labels"></div></article>
+      <article class="card drivers">
+        <div class="card-heading"><h3>인상 상위 5곳</h3><div class="switch" aria-label="순위 기준"><button id="rank-rate" type="button" aria-pressed="true">인상률</button><button id="rank-delta" type="button" aria-pressed="false">인상액</button></div></div>
+        <ol id="rankings" class="rankings"></ol>
+      </article>
+    </div>
+    <article class="card table-card">
+      <div class="card-heading table-tools">
+        <h3>캠퍼스별 등록금</h3>
+        <div class="tools"><label>대학 검색<input id="query" type="search" placeholder="대학명 또는 캠퍼스명"></label><label>정렬<select id="sort"><option value="rate">증감률 높은 순</option><option value="delta">증감액 큰 순</option><option value="current">2026년 등록금 높은 순</option><option value="name">대학명 가나다순</option></select></label></div>
+      </div>
+      <div class="table-scroll" tabindex="0" aria-label="캠퍼스별 등록금 표">
+        <table><thead><tr><th scope="col">대학·캠퍼스</th><th scope="col">설립 구분</th><th scope="col">지역</th><th scope="col">2025년</th><th scope="col">2026년</th><th scope="col">증감액</th><th scope="col">증감률</th></tr></thead><tbody id="results"></tbody></table>
+      </div>
+      <div class="pagination"><span id="page-status" role="status"></span><div><button id="prev" class="button secondary" type="button">이전</button><button id="next" class="button secondary" type="button">다음</button></div></div>
+    </article>
+    <details class="method"><summary>데이터 출처와 비교 기준</summary><p>2025.xlsx와 2026.xlsx의 ‘등록금 현황 (대학)’ 자료에서 학교종류가 ‘대학교’이고 두 해 모두 상태가 ‘기존’이며 등록금이 양수인 동일 학교·캠퍼스 205곳을 비교했습니다. 등록금 평균은 캠퍼스별 동일 가중입니다. 증감률은 2025년 등록금 대비 변화율입니다.</p><p>국공립 필터에는 공립, 국립, 국립대법인, 특별법국립이 포함됩니다. 기타 설립은 특별법법인입니다. 2026년 지역 값이 ‘전남광주’로 합쳐진 19곳은 2025년 구분을 사용해 전남 또는 광주로 표시했습니다.</p></details>
+  </section>
+  <section id="media" class="media-section">
+    <div class="wrap">
+      <div class="section-heading"><h2>보고서·영상</h2><p>전체 205개 캠퍼스를 분석한 자료입니다.</p></div>
+      <div class="media-cards">
+        <article class="card media-card">
+          <div class="card-heading"><div><h3>시각화 보고서</h3><p>PDF · 4쪽</p></div><a class="button secondary" href="media/report.pdf" target="_blank" rel="noopener">PDF 원본 열기</a></div>
+          <div class="report-display"><img id="pdf-preview" src="media/report-1.png" alt="등록금 시각화 보고서 1쪽" width="745" height="1053" loading="lazy"></div>
+          <div class="pagination"><span id="pdf-page" role="status">1 / 4쪽</span><div><button id="pdf-prev" type="button" class="button secondary" disabled>이전 쪽</button><button id="pdf-next" type="button" class="button secondary">다음 쪽</button></div></div>
+        </article>
+        <article class="card media-card">
+          <div class="card-heading"><div><h3>등록금 분석 모션그래픽</h3><p>MP4 · 1분 29초</p></div><a class="button secondary" href="media/motion.mp4" download>영상 저장</a></div>
+          <video controls playsinline preload="metadata" poster="media/video-poster.jpg" aria-label="대학 등록금 분석 모션그래픽"><source src="media/motion.mp4" type="video/mp4"><a href="media/motion.mp4">MP4 영상 열기</a></video>
+          <p class="media-note">배경음악과 한국어 자막이 포함된 요약 영상입니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><b>대학 등록금 대시보드</b><span>2025년·2026년 등록금 현황 자료 기반</span></div></footer>
+</body>
+</html>
+
